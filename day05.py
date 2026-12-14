@@ -53,4 +53,29 @@ for result in first_results:
   if result not in third_results:
     third_results.append(result)
 
+print(third_results)
 print('part1:', sum(third_results))
+
+all_results = []
+prev_results = [0]
+results = []
+new_value = True
+press_count = 1
+while new_value:
+  print('  press',press_count)
+  for button in buttons:
+    for result in prev_results:
+      num = push(button, result)
+      if num < 10000 and num not in results:
+        results.append(num)
+  new_value = False
+  for result in results:
+    if result not in all_results:
+      all_results.append(result)
+      new_value = True
+  if new_value:
+    press_count += 1
+  prev_results = results
+  results = []
+
+print('part2:', sum(all_results))
